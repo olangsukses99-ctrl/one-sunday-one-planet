@@ -1,10 +1,16 @@
-// One Sunday, One Planet — entry for make.fun's "Sum up 29 November's world news in one image".
+// Places in News — World: entry for make.fun's "Sum up 29 November's world news in one image".
 //
-// The picture (entry.png, 1024x1024, drawn for this entry) is a midnight-navy "planetarium" front page:
-// one real world map (Natural Earth land) carrying numbered pins 1-12 that match the story cards under it,
-// a UTC timeline of the day, 40 dated stories from 9 regions, each with a status label (CONFIRMED /
-// OFFICIAL / REPORTED / CLAIM) and its source, and a gold DATE CHECK footer saying what was left out
-// as other days' news and what was not yet known when the page was drawn.
+// The picture (entry.png, 1024x1024, drawn for this entry) is a light "places in news" page:
+// a pale-blue world map (Natural Earth land) at the centre carries numbered pins 1-12, and twelve
+// boxed stories sit around it — each with a circular stock photo of its place (Wikimedia Commons,
+// free licences; see CREDITS.md) and a red leader line to its pin. Under them, an index of 28 more
+// dated stories, each naming its source, and a DATE CHECK footer saying what was left out as other
+// days' news and what was not yet known when the page was drawn. In total: 40 dated stories from
+// 9 regions — Spain's snap election, Iran's unverified Hormuz mine claim, Taiwan's final count,
+// the Myanmar wedding strike, the Kunar school blast, Victoria's election and the Davis Cup final.
+// The generator that drew it (build_image.py, with land-topo.json and photos/) is in this repo.
+// This is the entry's second version: the first was a midnight-navy page; this one answers the
+// reader's request for the light, boxed "places in news" treatment with a photo for every place.
 //
 // This program (Node 22, standard library only) copies entry.png to /output/entry.png, byte for byte,
 // so two runs always write the same bytes and no network is needed.
@@ -18,7 +24,7 @@ import { join } from 'node:path';
 
 copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
 
-const ENTRY_TITLE = "One Sunday, One Planet — Sunday 29 November 2026: 40 dated stories, 9 regions, 12 pinned scenes";
+const ENTRY_TITLE = "Places in News — World: Sunday 29 November 2026 — 40 dated stories, 12 boxed stories with place photos around one world map";
 console.error(`main.ts: wrote entry.png for "${ENTRY_TITLE}"`);
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
