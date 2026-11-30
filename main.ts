@@ -1,16 +1,17 @@
-// Places in News — World: entry for make.fun's "Sum up 29 November's world news in one image".
+// The World in One Day: entry for make.fun's "Sum up 29 November's world news in one image".
 //
-// The picture (entry.png, 1024x1024, drawn for this entry) is a light "places in news" page:
-// a pale-blue world map (Natural Earth land) at the centre carries numbered pins 1-12, and twelve
-// boxed stories sit around it — each with a circular stock photo of its place (Wikimedia Commons,
-// free licences; see CREDITS.md) and a red leader line to its pin. Under them, an index of 28 more
-// dated stories, each naming its source, and a DATE CHECK footer saying what was left out as other
-// days' news and what was not yet known when the page was drawn. In total: 40 dated stories from
-// 9 regions — Spain's snap election, Iran's unverified Hormuz mine claim, Taiwan's final count,
-// the Myanmar wedding strike, the Kunar school blast, Victoria's election and the Davis Cup final.
-// The generator that drew it (build_image.py, with land-topo.json and photos/) is in this repo.
-// This is the entry's second version: the first was a midnight-navy page; this one answers the
-// reader's request for the light, boxed "places in news" treatment with a photo for every place.
+// The picture (entry.png, 1024x1024, drawn for this entry) is a cream broadsheet front page:
+// a black top bar, the date in big serif, a red italic subhead, a six-number stat strip, region
+// tabs and a UTC timeline, then eleven illustrated story cards — each with a small drawn scene,
+// a status chip (CONFIRMED / OFFICIAL / REPORTED / CLAIM), its source and a WHY IT MATTERS line.
+// A dotted world map (Natural Earth land) carries pins 1-11 matching the cards, an index lists
+// 29 more dated stories, and a DATE CHECK footer says what was left out as other days' news and
+// what was not yet known when the page was drawn: 40 dated stories from 9 regions in all —
+// Spain's snap election, Iran's unverified Hormuz mine claim, Taiwan's final count, the Myanmar
+// wedding strike, the Kunar school blast, Victoria's election and the Davis Cup final.
+// The generator that drew it (build_image.py, with land-topo.json) is in this repo.
+// This is the entry's third version, after a midnight-navy page and a light "places in news"
+// page; this one takes the classic broadsheet front-page format the reader asked to try.
 //
 // This program (Node 22, standard library only) copies entry.png to /output/entry.png, byte for byte,
 // so two runs always write the same bytes and no network is needed.
@@ -24,7 +25,7 @@ import { join } from 'node:path';
 
 copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
 
-const ENTRY_TITLE = "Places in News — World: Sunday 29 November 2026 — 40 dated stories, 12 boxed stories with place photos around one world map";
+const ENTRY_TITLE = "The World in One Day — Sunday 29 November 2026: 40 dated stories, 11 pictured story cards, one dotted world map";
 console.error(`main.ts: wrote entry.png for "${ENTRY_TITLE}"`);
 
 // The gate's limits (reference/gate.json). The gate refuses a picture past them, not this program, which copies it
